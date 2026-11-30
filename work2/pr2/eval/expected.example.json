@@ -1,0 +1,7 @@
+{
+  "1.jpg": ["person", "car"],
+  "2.jpg": ["dog"],
+  "3.jpg": ["cat", "chair"],
+  "4.jpg": ["bottle", "cup"],
+  "5.jpg": ["bicycle", "person"]
+}

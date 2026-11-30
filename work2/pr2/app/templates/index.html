@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>YOLO Local Inference</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+    .row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .preview img { max-width: 420px; border: 1px solid #ccc; }
+    .box { flex: 1; min-width: 300px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; font-size: 14px; }
+    th { background: #f4f4f4; }
+    .error { color: #b00; margin-top: 10px; }
+    .meta { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Object Detection (local YOLO)</h1>
+
+  <div>
+    <input type="file" id="file" accept="image/*" />
+    <label>Confidence threshold:
+      <input type="range" id="conf" min="0" max="1" step="0.05" value="0.25" />
+      <span id="confVal">0.25</span>
+    </label>
+    <button id="run">Detect</button>
+  </div>
+
+  <div class="row" style="margin-top:20px;">
+    <div class="preview">
+      <img id="preview" alt="preview" style="display:none;" />
+    </div>
+    <div class="box">
+      <div id="meta" class="meta"></div>
+      <div id="error" class="error"></div>
+      <table id="tbl" style="display:none;">
+        <thead>
+          <tr><th>#</th><th>Class</th><th>Confidence</th><th>BBox [x1,y1,x2,y2]</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('file');
+    const confInput = document.getElementById('conf');
+    const confVal = document.getElementById('confVal');
+    const runBtn = document.getElementById('run');
+    const preview = document.getElementById('preview');
+    const meta = document.getElementById('meta');
+    const error = document.getElementById('error');
+    const tbl = document.getElementById('tbl');
+    const tbody = tbl.querySelector('tbody');
+
+    confInput.addEventListener('input', () => { confVal.textContent = confInput.value; });
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files[0];
+      if (!f) { preview.style.display = 'none'; return; }
+      preview.src = URL.createObjectURL(f);
+      preview.style.display = 'block';
+    });
+
+    runBtn.addEventListener('click', async () => {
+      error.textContent = '';
+      meta.textContent = '';
+      tbody.innerHTML = '';
+      tbl.style.display = 'none';
+
+      const f = fileInput.files[0];
+      if (!f) { error.textContent = 'Оберіть файл зображення.'; return; }
+
+      const fd = new FormData();
+      fd.append('file', f);
+      const conf = confInput.value;
+
+      runBtn.disabled = true;
+      try {
+        const res = await fetch(`/detect?conf=${conf}`, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          error.textContent = 'Помилка: ' + (data.detail || res.statusText);
+          return;
+        }
+        meta.textContent = `Знайдено об'єктів: ${data.count} | Inference: ${data.inference_ms} ms`;
+        if (data.detections.length) {
+          tbl.style.display = 'table';
+          data.detections.forEach((d, i) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${i + 1}</td><td>${d.class}</td><td>${d.confidence}</td><td>[${d.bbox.join(', ')}]</td>`;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) {
+        error.textContent = 'Мережева помилка: ' + e.message;
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
