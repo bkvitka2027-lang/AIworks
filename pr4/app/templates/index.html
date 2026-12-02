@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Помічник підтримки</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; }
+        .chat-box { border: 1px solid #ccc; padding: 1rem; height: 400px; overflow-y: auto; margin-bottom: 1rem; }
+        .card { background: #f9f9f9; padding: 1rem; margin-top: 1rem; border-radius: 8px; }
+        .meta { font-size: 0.8rem; color: #666; }
+        input[type="text"] { width: 80%; padding: 0.5rem; }
+        button { padding: 0.5rem 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Служба підтримки</h1>
+    <div id="chat" class="chat-box"></div>
+    <input type="text" id="msg" placeholder="Введіть повідомлення...">
+    <button onclick="send()">Надіслати</button>
+
+    <div id="card" class="card" style="display:none;">
+        <h3>Картка звернення</h3>
+        <p><strong>Тема:</strong> <span id="topic"></span></p>
+        <p><strong>На основі правил:</strong> <span id="based"></span></p>
+        <p><strong>Потрібне уточнення:</strong> <span id="clarify"></span></p>
+        <p><strong>Передати оператору:</strong> <span id="escalate"></span></p>
+        <p><strong>Номер замовлення:</strong> <span id="order"></span></p>
+        <hr>
+        <p class="meta">Модель: <span id="model"></span> | Час: <span id="time"></span> с</p>
+        <p class="meta">Токени: запит <span id="pt"></span> / відповідь <span id="ct"></span> / всього <span id="tt"></span></p>
+    </div>
+
+    <script>
+        const sessionId = crypto.randomUUID();
+
+        async function send() {
+            const input = document.getElementById('msg');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            addMsg('Ви: ' + text);
+
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({session_id: sessionId, message: text})
+            });
+
+            if (!res.ok) {
+                addMsg('Помилка: ' + (await res.text()));
+                return;
+            }
+
+            const data = await res.json();
+            addMsg('Бот: ' + data.answer_text);
+
+            document.getElementById('card').style.display = 'block';
+            document.getElementById('topic').textContent = data.topic;
+            document.getElementById('based').textContent = data.based_on_rules ? 'Так' : 'Ні';
+            document.getElementById('clarify').textContent = data.needs_clarification ? 'Так' : 'Ні';
+            document.getElementById('escalate').textContent = data.escalate_to_operator ? 'Так' : 'Ні';
+            document.getElementById('order').textContent = data.order_number || '—';
+            document.getElementById('model').textContent = data.model;
+            document.getElementById('time').textContent = data.elapsed_seconds;
+            document.getElementById('pt').textContent = data.prompt_tokens;
+            document.getElementById('ct').textContent = data.completion_tokens;
+            document.getElementById('tt').textContent = data.total_tokens;
+        }
+
+        function addMsg(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            document.getElementById('chat').appendChild(div);
+        }
+    </script>
+</body>
+</html>
