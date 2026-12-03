@@ -1,0 +1,30 @@
+{
+  "run_id": "a653830660cd",
+  "customer_id": "C-1001",
+  "text": "Хочу повернути робот-пилосос із замовлення 10412, не підійшов за розміром",
+  "status": "needs_info",
+  "route": null,
+  "steps": [
+    {
+      "n": 1,
+      "name": "parse",
+      "kind": "model",
+      "status": "error",
+      "detail": "chat ще не реалізовано",
+      "input": null,
+      "output": null,
+      "elapsed": null,
+      "usage": null,
+      "at": "2026-12-03T12:33:06.955689"
+    }
+  ],
+  "data": {},
+  "pending": null,
+  "decision": null,
+  "reply": "Вибачте, не вдалося зрозуміти ваше звернення. Спробуйте переформулювати.",
+  "stopped": null,
+  "usage": {},
+  "elapsed": {},
+  "created_at": "2026-12-03T12:33:06.932997",
+  "updated_at": "2026-12-03T12:33:06.987218"
+}

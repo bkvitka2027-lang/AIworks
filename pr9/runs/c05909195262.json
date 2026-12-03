@@ -1,0 +1,60 @@
+{
+  "run_id": "c05909195262",
+  "customer_id": "C-1001",
+  "text": "Хочу повернути робот-пилосос із замовлення 10214, не підійшов за розмірами",
+  "status": "handed_off",
+  "route": "повернення",
+  "steps": [
+    {
+      "n": 1,
+      "name": "parse",
+      "kind": "model",
+      "status": "ok",
+      "detail": null,
+      "input": null,
+      "output": {
+        "request_type": "повернення",
+        "order_id": null,
+        "product_name": null,
+        "reason": "не підійшов за розмірами",
+        "comment": null
+      },
+      "elapsed": 1.2618708610534668,
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 61,
+        "total_tokens": 118
+      },
+      "at": "2026-12-03T12:51:43.148814"
+    },
+    {
+      "n": 2,
+      "name": "route",
+      "kind": "code",
+      "status": "handed_off",
+      "detail": "other",
+      "input": null,
+      "output": null,
+      "elapsed": null,
+      "usage": null,
+      "at": "2026-12-03T12:51:43.152010"
+    }
+  ],
+  "data": {
+    "parsed": {
+      "request_type": "повернення",
+      "order_id": null,
+      "product_name": null,
+      "reason": "не підійшов за розмірами",
+      "comment": null
+    }
+  },
+  "pending": null,
+  "decision": null,
+  "reply": "Ваше звернення передано оператору.",
+  "stopped": null,
+  "usage": {},
+  "elapsed": {},
+  "created_at": "2026-12-03T12:51:41.610429",
+  "updated_at": "2026-12-03T12:51:43.154675"
+}

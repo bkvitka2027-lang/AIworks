@@ -1,0 +1,30 @@
+{
+  "run_id": "22ade7ce3214",
+  "customer_id": "C-1001",
+  "text": "Хочу повернути робот-пилосос із замовлення 10214, не підійшов за розмірами",
+  "status": "needs_info",
+  "route": null,
+  "steps": [
+    {
+      "n": 1,
+      "name": "parse",
+      "kind": "model",
+      "status": "error",
+      "detail": "Помилка схеми: 1 validation error for ParsedRequest\nreason\n  Input should be 'not_suitable', 'defect', 'wrong_item' or 'damaged' [type=literal_error, input_value='не підійшов за розмірами', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+      "input": null,
+      "output": null,
+      "elapsed": null,
+      "usage": null,
+      "at": "2026-12-03T12:44:05.064906"
+    }
+  ],
+  "data": {},
+  "pending": null,
+  "decision": null,
+  "reply": "Вибачте, не вдалося зрозуміти ваше звернення. Спробуйте переформулювати.",
+  "stopped": null,
+  "usage": {},
+  "elapsed": {},
+  "created_at": "2026-12-03T12:44:03.655992",
+  "updated_at": "2026-12-03T12:44:05.068960"
+}
